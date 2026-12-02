@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cité Bethel — Église & Complexe Scolaire Sainte Marie Naz</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bethel: {
+                            navy: '#0B192C',
+                            dark: '#060E1A',
+                            blue: '#1E3E62',
+                            gold: '#D97706',
+                            amber: '#F59E0B',
+                            light: '#F8FAFC'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .page-section { display: none; animation: fadeIn 0.35s ease-out; }
+        .page-section.active { display: block; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .nav-link.active { color: #D97706; font-weight: 700; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased flex flex-col min-h-screen">
+
+    <!-- BARRE SUPÉRIEURE D'INFORMATION -->
+    <div class="bg-bethel-dark text-slate-300 text-xs py-2 px-4 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+            <div class="flex items-center space-x-4">
+                <span class="flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-bethel-amber"></i> Enclos Cité Bethel, Avenue de l'Église</span>
+                <span class="hidden sm:flex items-center gap-1.5"><i data-lucide="phone" class="w-3.5 h-3.5 text-bethel-amber"></i> +243 990 000 000</span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button onclick="navigateTo('ecole')" class="text-bethel-amber hover:underline font-medium flex items-center gap-1">
+                    <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i> Inscriptions Scolaires Ouvertes
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- HEADER / NAVIGATION PRINCIPALE -->
+    <header class="bg-white shadow-sm sticky top-0 z-50 border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#accueil" onclick="navigateTo('accueil'); return false;" class="flex items-center space-x-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-bethel-navy flex items-center justify-center text-bethel-amber shadow-md group-hover:bg-bethel-blue transition">
+                        <i data-lucide="church" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="block text-xl font-extrabold tracking-tight text-bethel-navy leading-none">CITÉ BETHEL</span>
+                        <span class="block text-[11px] font-semibold tracking-widest text-bethel-gold uppercase mt-1">Église & Complexe Scolaire</span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden lg:flex items-center space-x-7 text-sm font-medium text-slate-700">
+                    <a href="#accueil" onclick="navigateTo('accueil'); return false;" data-nav="accueil" class="nav-link active hover:text-bethel-gold transition py-2">Accueil</a>
+                    <a href="#eglise" onclick="navigateTo('eglise'); return false;" data-nav="eglise" class="nav-link hover:text-bethel-gold transition py-2">L'Église</a>
+                    <a href="#ecole" onclick="navigateTo('ecole'); return false;" data-nav="ecole" class="nav-link hover:text-bethel-gold transition py-2 flex items-center gap-1.5">
+                        <span>École Sainte Marie Naz </span>
+                        <span class="bg-amber-100 text-amber-800 text-[10px] font-bold px-1.5 py-0.5 rounded">Enclos</span>
+                    </a>
+                    <a href="#medias" onclick="navigateTo('medias'); return false;" data-nav="medias" class="nav-link hover:text-bethel-gold transition py-2">Prédications</a>
+                    <a href="#evenements" onclick="navigateTo('evenements'); return false;" data-nav="evenements" class="nav-link hover:text-bethel-gold transition py-2">Actualités</a>
+                    <a href="#contact" onclick="navigateTo('contact'); return false;" data-nav="contact" class="nav-link hover:text-bethel-gold transition py-2">Dons & Contact</a>
+                </nav>
+
+                <!-- Bouton Action Rapide Desktop -->
+                <div class="hidden lg:flex items-center space-x-3">
+                    <button onclick="navigateTo('ecole', 'inscription-form')" class="bg-bethel-navy hover:bg-bethel-blue text-white text-xs font-semibold px-4 py-2.5 rounded-lg transition shadow-sm">
+                        Pré-inscription École
+                    </button>
+                </div>
+
+                <!-- Bouton Hamburger Mobile -->
+                <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100 focus:outline-none">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Déroulant -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-5 space-y-1 shadow-lg">
+            <a href="#accueil" onclick="navigateTo('accueil'); toggleMobileMenu(); return false;" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-bethel-navy hover:bg-slate-50">Accueil</a>
+            <a href="#eglise" onclick="navigateTo('eglise'); toggleMobileMenu(); return false;" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">L'Église & Programmes</a>
+            <a href="#ecole" onclick="navigateTo('ecole'); toggleMobileMenu(); return false;" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Complexe Scolaire (Dans l'enclos)</a>
+            <a href="#medias" onclick="navigateTo('medias'); toggleMobileMenu(); return false;" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Prédications & Médias</a>
+            <a href="#evenements" onclick="navigateTo('evenements'); toggleMobileMenu(); return false;" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Actualités & Agenda</a>
+            <a href="#contact" onclick="navigateTo('contact'); toggleMobileMenu(); return false;" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Dons & Contact</a>
+        </div>
+    </header>
+
+    <!-- FIL D'ARIANE DYNAMIQUE (Visible hors Accueil) -->
+    <div id="breadcrumb-bar" class="hidden bg-slate-100 border-b border-slate-200 py-2.5 px-4">
+        <div class="max-w-7xl mx-auto flex items-center text-xs text-slate-500 space-x-2">
+            <button onclick="navigateTo('accueil')" class="hover:text-bethel-navy font-medium flex items-center gap-1">
+                <i data-lucide="home" class="w-3.5 h-3.5"></i> Accueil
+            </button>
+            <span>/</span>
+            <span id="breadcrumb-current" class="font-semibold text-bethel-navy">Page</span>
+        </div>
+    </div>
+
+    <!-- CONTENEUR PRINCIPAL DES PAGES -->
+    <main class="flex-grow">
+
+        <!-- =========================================================
+             PAGE 1 : ACCUEIL
+             ========================================================= -->
+        <section id="page-accueil" class="page-section active">
+            <!-- Hero Banner -->
+            <div class="relative bg-bethel-navy text-white overflow-hidden">
+                <div class="absolute inset-0 opacity-30 bg-[url('https://images.unsplash.com/photo-1438232992991-995b7058bbb3?auto=format&fit=crop&w=1920&q=80')] bg-cover bg-center"></div>
+                <div class="absolute inset-0 bg-gradient-to-r from-bethel-dark via-bethel-navy/90 to-bethel-navy/70"></div>
+
+                <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-36 md:pt-28 md:pb-44 text-center">
+                    <span class="inline-block py-1 px-3 rounded-full bg-bethel-gold/20 border border-bethel-amber/40 text-bethel-amber text-xs font-bold uppercase tracking-wider mb-5">
+                        Bienvenue à la Maison de Dieu
+                    </span>
+                    <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight max-w-4xl mx-auto leading-tight">
+                        Bâtir des vies sur le Roc, éduquer la génération future
+                    </h1>
+                    <p class="mt-5 text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
+                        Un sanctuaire de prière, d'enseignement biblique et d'excellence académique réunissant l'Église Cité Bethel et son Complexe Scolaire au sein d'un même enclos.
+                    </p>
+                    <div class="mt-8 flex flex-wrap justify-center gap-4">
+                        <button onclick="navigateTo('eglise')" class="bg-bethel-gold hover:bg-amber-600 text-white font-semibold px-7 py-3.5 rounded-lg shadow-lg transition flex items-center gap-2">
+                            <span>Découvrir l'Église</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                        <button onclick="navigateTo('ecole')" class="bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/25 text-white font-semibold px-7 py-3.5 rounded-lg transition flex items-center gap-2">
+                            <i data-lucide="graduation-cap" class="w-4 h-4 text-bethel-amber"></i>
+                            <span>Explorer l'École Sainte Marie Naz</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 Cartes Superposées (Inspirées de la maquette) -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-20 relative z-10">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Carte 1 -->
+                    <div onclick="navigateTo('eglise')" class="bg-white rounded-xl shadow-lg hover:shadow-xl transition p-6 text-center border border-slate-100 cursor-pointer group">
+                        <div class="w-14 h-14 mx-auto rounded-full bg-bethel-navy text-white flex items-center justify-center mb-4 group-hover:bg-bethel-gold transition">
+                            <i data-lucide="clock" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-bold text-bethel-navy text-lg">Cultes & Programmes</h3>
+                        <p class="text-slate-500 text-sm mt-2">Dimanche 08h30 & 10h30, Mercredi enseignement et Vendredi prière.</p>
+                        <span class="inline-block mt-4 text-xs font-bold text-bethel-gold group-hover:translate-x-1 transition">Voir les horaires →</span>
+                    </div>
+
+                    <!-- Carte 2 -->
+                    <div onclick="navigateTo('ecole')" class="bg-white rounded-xl shadow-lg hover:shadow-xl transition p-6 text-center border border-slate-100 cursor-pointer group">
+                        <div class="w-14 h-14 mx-auto rounded-full bg-bethel-navy text-white flex items-center justify-center mb-4 group-hover:bg-bethel-gold transition">
+                            <i data-lucide="book-open" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-bold text-bethel-navy text-lg">École Sainte Marie Naz</h3>
+                        <p class="text-slate-500 text-sm mt-2">Maternelle, Primaire et Secondaire dans un cadre sécurisé au sein de l'enclos.</p>
+                        <span class="inline-block mt-4 text-xs font-bold text-bethel-gold group-hover:translate-x-1 transition">Accéder au portail école →</span>
+                    </div>
+
+                    <!-- Carte 3 -->
+                    <div onclick="navigateTo('medias')" class="bg-white rounded-xl shadow-lg hover:shadow-xl transition p-6 text-center border border-slate-100 cursor-pointer group">
+                        <div class="w-14 h-14 mx-auto rounded-full bg-bethel-navy text-white flex items-center justify-center mb-4 group-hover:bg-bethel-gold transition">
+                            <i data-lucide="headphones" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-bold text-bethel-navy text-lg">Prédications & Médias</h3>
+                        <p class="text-slate-500 text-sm mt-2">Réécoutez les messages audio, téléchargez les études bibliques et photos.</p>
+                        <span class="inline-block mt-4 text-xs font-bold text-bethel-gold group-hover:translate-x-1 transition">Écouter maintenant →</span>
+                    </div>
+
+                    <!-- Carte 4 -->
+                    <div onclick="navigateTo('contact')" class="bg-white rounded-xl shadow-lg hover:shadow-xl transition p-6 text-center border border-slate-100 cursor-pointer group">
+                        <div class="w-14 h-14 mx-auto rounded-full bg-bethel-navy text-white flex items-center justify-center mb-4 group-hover:bg-bethel-gold transition">
+                            <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-bold text-bethel-navy text-lg">Dons & Parrainage</h3>
+                        <p class="text-slate-500 text-sm mt-2">Soutenez l'œuvre missionnaire ou parrainez la scolarité d'un élève.</p>
+                        <span class="inline-block mt-4 text-xs font-bold text-bethel-gold group-hover:translate-x-1 transition">Contribuer →</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section Double Pôle : Église & École dans le même enclos -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <span class="text-bethel-gold font-bold text-xs uppercase tracking-wider">Une Vision Holistique</span>
+                        <h2 class="text-3xl font-extrabold text-bethel-navy mt-2">Deux piliers unis au sein de l'Enclos Cité Bethel</h2>
+                        <p class="text-slate-600 mt-4 leading-relaxed">
+                            À Cité Bethel, nous croyons que la transformation d'une nation passe à la fois par l'affermissement spirituel des familles et par une instruction scolaire rigoureuse fondée sur des valeurs morales solides.
+                        </p>
+                        <div class="mt-6 space-y-4">
+                            <div class="flex items-start gap-3.5 bg-white p-4 rounded-xl border border-slate-100 shadow-sm">
+                                <div class="p-2 bg-amber-50 text-bethel-gold rounded-lg"><i data-lucide="flame" class="w-5 h-5"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-bethel-navy">Le Sanctuaire Cité Bethel</h4>
+                                    <p class="text-sm text-slate-600">Cultes dynamiques, cellules de maison, ministères de jeunesse, des femmes et d'intercession.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3.5 bg-white p-4 rounded-xl border border-slate-100 shadow-sm">
+                                <div class="p-2 bg-blue-50 text-bethel-blue rounded-lg"><i data-lucide="school" class="w-5 h-5"></i></div>
+                                <div>
+                                    <h4 class="font-bold text-bethel-navy">Le Complexe Scolaire Sainte Marie Naz</h4>
+                                    <p class="text-sm text-slate-600">Établissement conventionné offrant un encadrement discipliné, des salles équipées et un environnement sain dans l'enclos.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=600&q=80" alt="Communauté Cité Bethel" class="rounded-2xl shadow-md object-cover h-64 w-full">
+                        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=600&q=80" alt="Élèves Complexe Scolaire" class="rounded-2xl shadow-md object-cover h-64 w-full mt-6">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             PAGE 2 : L'ÉGLISE
+             ========================================================= -->
+        <section id="page-eglise" class="page-section">
+            <div class="bg-bethel-navy text-white py-14 px-4">
+                <div class="max-w-7xl mx-auto">
+                    <h1 class="text-3xl sm:text-4xl font-extrabold">L'Église Cité Bethel</h1>
+                    <p class="text-slate-300 mt-2 max-w-2xl">Notre histoire, notre vision pastorale, nos départements et le programme hebdomadaire de nos réunions.</p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-16">
+                <!-- Mot du Pasteur -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8 md:p-10 grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+                    <div class="text-center">
+                        <div class="w-40 h-40 mx-auto rounded-full overflow-hidden border-4 border-bethel-gold shadow-md bg-slate-200">
+                           <img src="static/pasteur.jpg" alt="Pasteur Titulaire" class="w-full h-full object-cover">
+                        </div>
+                        <h3 class="font-bold text-bethel-navy text-lg mt-4">Pasteur Responsable</h3>
+                        <p class="text-xs text-bethel-gold font-semibold uppercase">Visionnaire & Berger Principal</p>
+                    </div>
+                    <div class="md:col-span-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-bethel-gold">Mot de Bienvenue</span>
+                        <h2 class="text-2xl font-serif font-bold text-bethel-navy mt-1">« Bethel : La Maison de Dieu et la Porte des Cieux »</h2>
+                        <p class="text-slate-600 mt-4 leading-relaxed">
+                            Chers frères, sœurs et visiteurs, Cité Bethel est une famille spirituelle ouverte à tous. Que vous soyez en quête de salut, de restauration ou d'une communauté chrétienne engagée pour grandir dans la Parole, vous avez votre place parmi nous.
+                        </p>
+                        <p class="text-slate-600 mt-3 leading-relaxed">
+                            En implantant également notre école au cœur même de notre concession, nous réaffirmons notre engagement envers la jeunesse et l'avenir de nos enfants.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Programme des Cultes -->
+                <div>
+                    <h2 class="text-2xl font-extrabold text-bethel-navy mb-6">Programme Hebdomadaire des Cultes</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-white p-6 rounded-xl border-l-4 border-bethel-gold shadow-sm">
+                            <span class="text-xs font-bold text-bethel-gold uppercase">Dimanche</span>
+                            <h3 class="text-lg font-bold text-bethel-navy mt-1">Cultes d'Adoration & Célébration</h3>
+                            <p class="text-sm text-slate-600 mt-2"><strong>1er Culte :</strong> 08h00 – 10h00<br><strong>2e Culte :</strong> 10h30 – 12h30<br><em>École du Dimanche (ECODIM) parallèle.</em></p>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl border-l-4 border-bethel-navy shadow-sm">
+                            <span class="text-xs font-bold text-bethel-blue uppercase">Mercredi</span>
+                            <h3 class="text-lg font-bold text-bethel-navy mt-1">Étude Biblique & Affermissement</h3>
+                            <p class="text-sm text-slate-600 mt-2"><strong>Horaire :</strong> 17h00 – 19h00<br>Enseignement systématique des Écritures et questions-réponses.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl border-l-4 border-bethel-navy shadow-sm">
+                            <span class="text-xs font-bold text-bethel-blue uppercase">Vendredi</span>
+                            <h3 class="text-lg font-bold text-bethel-navy mt-1">Intercession & Combat Spirituel</h3>
+                            <p class="text-sm text-slate-600 mt-2"><strong>Horaire :</strong> 17h00 – 19h30<br>Temps intense de prière pour les familles, l'école et la nation.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulaire Requête de Prière -->
+                <div class="bg-bethel-navy text-white rounded-2xl p-8 md:p-10">
+                    <div class="max-w-2xl">
+                        <h3 class="text-2xl font-bold">Déposer une requête de prière</h3>
+                        <p class="text-slate-300 text-sm mt-1">Notre équipe d'intercession prie chaque semaine pour vos sujets en toute confidentialité.</p>
+                        <form onsubmit="handleSimpleSubmit(event, 'Votre requête de prière a bien été transmise au collège pastoral.')" class="mt-6 space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <input type="text" required placeholder="Votre nom (ou Anonyme)" class="w-full px-4 py-2.5 rounded-lg bg-white/10 border border-white/20 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-bethel-amber">
+                                <input type="tel" placeholder="Téléphone (optionnel)" class="w-full px-4 py-2.5 rounded-lg bg-white/10 border border-white/20 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-bethel-amber">
+                            </div>
+                            <textarea rows="3" required placeholder="Écrivez votre sujet de prière ici..." class="w-full px-4 py-2.5 rounded-lg bg-white/10 border border-white/20 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-bethel-amber"></textarea>
+                            <button type="submit" class="bg-bethel-gold hover:bg-amber-600 text-white font-semibold px-6 py-2.5 rounded-lg text-sm transition">Envoyer la requête</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             PAGE 3 : ÉCOLE CITÉ BETHEL (DANS L'ENCLOS)
+             ========================================================= -->
+        <section id="page-ecole" class="page-section">
+            <div class="bg-gradient-to-r from-bethel-navy to-bethel-blue text-white py-14 px-4">
+                <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+                    <div>
+                        <span class="bg-bethel-amber text-bethel-dark text-xs font-extrabold px-3 py-1 rounded-full uppercase">Située au sein de l'enclos de l'Église</span>
+                        <h1 class="text-3xl sm:text-4xl font-extrabold mt-3">Complexe Scolaire Sainte Marie Naz</h1>
+                        <p class="text-slate-200 mt-2 max-w-2xl">Discipline, Excellence Académique et Éducation Morale dans un environnement clôturé, calme et hautement sécurisé.</p>
+                    </div>
+                    <a href="#inscription-form" class="bg-white text-bethel-navy hover:bg-slate-100 font-bold px-6 py-3 rounded-xl shadow-md text-sm text-center shrink-0">
+                        Inscrire un élève →
+                    </a>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-16">
+                <!-- Avantages de l'enclos -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                        <div class="w-11 h-11 rounded-lg bg-amber-100 text-bethel-gold flex items-center justify-center mb-4"><i data-lucide="shield-check" class="w-6 h-6"></i></div>
+                        <h3 class="font-bold text-bethel-navy text-lg">Cadre Sécurisé & Serein</h3>
+                        <p class="text-sm text-slate-600 mt-2">Implantée directement dans l'enclos de Cité Bethel, l'école offre un périmètre protégé, loin des nuisances extérieures.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                        <div class="w-11 h-11 rounded-lg bg-blue-100 text-bethel-blue flex items-center justify-center mb-4"><i data-lucide="award" class="w-6 h-6"></i></div>
+                        <h3 class="font-bold text-bethel-navy text-lg">Programme National & Langues</h3>
+                        <p class="text-sm text-slate-600 mt-2">Respect strict du programme officiel enrichi par l'initiation à l'informatique et à l'anglais dès le primaire.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                        <div class="w-11 h-11 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center mb-4"><i data-lucide="users" class="w-6 h-6"></i></div>
+                        <h3 class="font-bold text-bethel-navy text-lg">Suivi Pédagogique Rapproché</h3>
+                        <p class="text-sm text-slate-600 mt-2">Effectifs maîtrisés par classe, corps enseignant qualifié et communication régulière avec les parents.</p>
+                    </div>
+                </div>
+
+                <!-- Cycles Organisés -->
+                <div>
+                    <h2 class="text-2xl font-extrabold text-bethel-navy mb-6">Sections & Cycles Organisés</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-white rounded-xl overflow-hidden shadow-sm border border-slate-200">
+                            <div class="bg-amber-500 h-2"></div>
+                            <div class="p-6">
+                                <h3 class="text-xl font-bold text-bethel-navy">1. École Maternelle</h3>
+                                <p class="text-xs font-semibold text-amber-700 mt-1">De 3 à 5 ans (1ère, 2e et 3e Maternelle)</p>
+                                <p class="text-sm text-slate-600 mt-3">Éveil sensoriel, psychomotricité, langage, calcul ludique et socialisation dans des salles adaptées aux tout-petits.</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-xl overflow-hidden shadow-sm border border-slate-200">
+                            <div class="bg-bethel-blue h-2"></div>
+                            <div class="p-6">
+                                <h3 class="text-xl font-bold text-bethel-navy">2. École Primaire</h3>
+                                <p class="text-xs font-semibold text-bethel-blue mt-1">De la 1ère à la 6e Année Primaire</p>
+                                <p class="text-sm text-slate-600 mt-3">Maîtrise de la lecture, écriture, mathématiques, sciences d'éveil, informatique de base et préparation rigoureuse au TENAFEP.</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-xl overflow-hidden shadow-sm border border-slate-200">
+                            <div class="bg-bethel-navy h-2"></div>
+                            <div class="p-6">
+                                <h3 class="text-xl font-bold text-bethel-navy">3. Secondaire & Humanités</h3>
+                                <p class="text-xs font-semibold text-bethel-navy mt-1">Éducation de Base & Options Techniques/Générales</p>
+                                <p class="text-sm text-slate-600 mt-3">Pédagogie Générale, Mécanique Auto et Générale, Electricité, Commerciale & Gestion, Scientifique et Coupe-Couture avec laboratoire informatique.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulaire de Pré-inscription Scolaire -->
+                <div id="inscription-form" class="bg-white rounded-2xl shadow-md border border-slate-200 p-8 md:p-10">
+                    <div class="max-w-3xl mx-auto">
+                        <div class="text-center mb-8">
+                            <span class="text-xs font-bold uppercase tracking-wider text-bethel-gold">Année Scolaire 2026–2027</span>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-bethel-navy mt-1">Formulaire de Pré-inscription en Ligne</h2>
+                            <p class="text-sm text-slate-500 mt-2">Remplissez cette fiche pour réserver une place. Le secrétariat de l'école (dans l'enclos) vous contactera pour le dépôt du dossier physique.</p>
+                        </div>
+
+                        <form onsubmit="handleInscriptionSubmit(event)" class="space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Nom & Post-nom de l'élève *</label>
+                                    <input type="text" id="eleve-nom" required placeholder="Ex: Mutshaila Marcelo" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-bethel-navy focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Prénom de l'élève *</label>
+                                    <input type="text" id="eleve-prenom" required placeholder="Ex: David" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-bethel-navy focus:outline-none">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Date de naissance *</label>
+                                    <input type="date" required class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-bethel-navy focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Section souhaitée *</label>
+                                    <select id="eleve-section" required class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-bethel-navy focus:outline-none">
+                                        <option value="">Choisir...</option>
+                                        <option value="Maternelle">Maternelle</option>
+                                        <option value="Primaire">Primaire</option>
+                                        <option value="Secondaire / Humanités">Secondaire / Humanités</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Classe sollicitée *</label>
+                                    <input type="text" id="eleve-classe" required placeholder="Ex: 3e Primaire / 1ère CG" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-bethel-navy focus:outline-none">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Nom du Parent / Tuteur *</label>
+                                    <input type="text" required placeholder="Nom complet du responsable" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-bethel-navy focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Téléphone / WhatsApp *</label>
+                                    <input type="tel" required placeholder="+243 ..." class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-bethel-navy focus:outline-none">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">École de provenance (si transfert)</label>
+                                <input type="text" placeholder="Nom de l'établissement précédent (optionnel)" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-bethel-navy focus:outline-none">
+                            </div>
+
+                            <button type="submit" class="w-full bg-bethel-navy hover:bg-bethel-blue text-white font-bold py-3.5 rounded-xl shadow-md transition">
+                                Valider la demande de pré-inscription
+                            </button>
+                        </form>
+                        <div id="inscription-feedback" class="hidden mt-5 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-medium"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             PAGE 4 : PRÉDICATIONS & MÉDIATHÈQUE
+             ========================================================= -->
+        <section id="page-medias" class="page-section">
+            <div class="bg-bethel-navy text-white py-14 px-4">
+                <div class="max-w-7xl mx-auto">
+                    <h1 class="text-3xl sm:text-4xl font-extrabold">Prédications & Médiathèque</h1>
+                    <p class="text-slate-300 mt-2">Nourrissez votre foi à travers les enseignements audio et les ressources de Cité Bethel.</p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-10">
+                <!-- Lecteur Audio Actif -->
+                <div class="bg-bethel-dark text-white rounded-2xl p-6 sm:p-8 shadow-lg flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="flex items-center gap-4">
+                        <div class="w-14 h-14 rounded-xl bg-bethel-gold flex items-center justify-center shrink-0">
+                            <i data-lucide="volume-2" class="w-7 h-7 text-white"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold uppercase text-bethel-amber">En cours d'écoute</span>
+                            <h3 id="player-title" class="text-lg font-bold">Bâtir sa maison sur le Roc — Culte Dominical</h3>
+                            <p id="player-meta" class="text-xs text-slate-400">Pasteur Responsable • Durée : 48 min</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4 w-full md:w-auto justify-center">
+                        <button onclick="togglePlayState()" id="play-btn" class="bg-white text-bethel-navy hover:bg-slate-100 font-bold px-5 py-2.5 rounded-full text-xs flex items-center gap-2 transition">
+                            <i data-lucide="play" class="w-4 h-4"></i> <span id="play-btn-text">Lire l'audio</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Liste des messages -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-bold text-bethel-gold bg-amber-50 px-2.5 py-1 rounded">Foi & Persévérance</span>
+                            <h3 class="font-bold text-bethel-navy text-lg mt-3">La puissance de l'autel familial</h3>
+                            <p class="text-sm text-slate-600 mt-2">Comment consacrer son foyer et ses enfants à Dieu au quotidien.</p>
+                        </div>
+                        <button onclick="selectAudio('La puissance de l\'autel familial', 'Collège Pastoral • 42 min')" class="mt-5 text-sm font-bold text-bethel-navy hover:text-bethel-gold flex items-center gap-1.5">
+                            <i data-lucide="play-circle" class="w-4 h-4"></i> Écouter ce message
+                        </button>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-bold text-bethel-blue bg-blue-50 px-2.5 py-1 rounded">Jeunesse & Éducation</span>
+                            <h3 class="font-bold text-bethel-navy text-lg mt-3">Exceller comme Daniel à Babylone</h3>
+                            <p class="text-sm text-slate-600 mt-2">Message spécial adressé aux élèves et étudiants de Cité Bethel.</p>
+                        </div>
+                        <button onclick="selectAudio('Exceller comme Daniel à Babylone', 'Culte de Jeunesse • 51 min')" class="mt-5 text-sm font-bold text-bethel-navy hover:text-bethel-gold flex items-center gap-1.5">
+                            <i data-lucide="play-circle" class="w-4 h-4"></i> Écouter ce message
+                        </button>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded">Prière</span>
+                            <h3 class="font-bold text-bethel-navy text-lg mt-3">Les clés d'une intercession exaucée</h3>
+                            <p class="text-sm text-slate-600 mt-2">Enseignement tiré des veillées de prière du vendredi.</p>
+                        </div>
+                        <button onclick="selectAudio('Les clés d\'une intercession exaucée', 'Vendredi Prière • 39 min')" class="mt-5 text-sm font-bold text-bethel-navy hover:text-bethel-gold flex items-center gap-1.5">
+                            <i data-lucide="play-circle" class="w-4 h-4"></i> Écouter ce message
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             PAGE 5 : ACTUALITÉS & ÉVÉNEMENTS
+             ========================================================= -->
+        <section id="page-evenements" class="page-section">
+            <div class="bg-bethel-navy text-white py-14 px-4">
+                <div class="max-w-7xl mx-auto">
+                    <h1 class="text-3xl sm:text-4xl font-extrabold">Actualités & Agenda</h1>
+                    <p class="text-slate-300 mt-2">Suivez les grands rendez-vous de l'Église et le calendrier scolaire du Complexe Cité Bethel.</p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-6">
+                <!-- Événement 1 -->
+                <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                    <div class="flex items-start gap-5">
+                        <div class="bg-bethel-navy text-white rounded-xl px-4 py-3 text-center shrink-0">
+                            <span class="block text-xl font-extrabold">29</span>
+                            <span class="block text-xs uppercase text-bethel-amber">NOV</span>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold text-bethel-gold uppercase">Événement Église</span>
+                            <h3 class="text-xl font-bold text-bethel-navy">Grande Convention Annuelle « Bethel, Porte des Cieux »</h3>
+                            <p class="text-sm text-slate-600 mt-1">Trois jours de louange, d'enseignement et de prière dans le grand temple de Cité Bethel.</p>
+                        </div>
+                    </div>
+                    <button onclick="alert('Votre participation à la Convention est enregistrée !')" class="bg-slate-100 hover:bg-bethel-gold hover:text-white text-bethel-navy font-semibold px-5 py-2.5 rounded-lg text-sm transition shrink-0">
+                        Je participe
+                    </button>
+                </div>
+
+                <!-- Événement 2 -->
+                <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                    <div class="flex items-start gap-5">
+                        <div class="bg-bethel-blue text-white rounded-xl px-4 py-3 text-center shrink-0">
+                            <span class="block text-xl font-extrabold">05</span>
+                            <span class="block text-xs uppercase text-bethel-amber">DÉC</span>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold text-bethel-blue uppercase">Complexe Scolaire</span>
+                            <h3 class="text-xl font-bold text-bethel-navy">Journée Portes Ouvertes & Visite des Salles (Enclos)</h3>
+                            <p class="text-sm text-slate-600 mt-1">Les parents sont invités à visiter les salles de classe, le laboratoire informatique et rencontrer la direction.</p>
+                        </div>
+                    </div>
+                    <button onclick="navigateTo('ecole', 'inscription-form')" class="bg-slate-100 hover:bg-bethel-navy hover:text-white text-bethel-navy font-semibold px-5 py-2.5 rounded-lg text-sm transition shrink-0">
+                        Pré-inscrire un enfant
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             PAGE 6 : DONS & CONTACT
+             ========================================================= -->
+        <section id="page-contact" class="page-section">
+            <div class="bg-bethel-navy text-white py-14 px-4">
+                <div class="max-w-7xl mx-auto">
+                    <h1 class="text-3xl sm:text-4xl font-extrabold">Dons, Parrainage & Contact</h1>
+                    <p class="text-slate-300 mt-2">Soutenez l'œuvre de Dieu, parrainez la scolarité d'un élève ou contactez notre secrétariat.</p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Colonne Dons & Coordonnées -->
+                <div class="space-y-6">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                        <h3 class="text-xl font-bold text-bethel-navy">Dîmes, Offrandes & Parrainage Scolaire</h3>
+                        <p class="text-sm text-slate-600 mt-2">Vous pouvez envoyer vos contributions via Mobile Money ou virement bancaire (cliquez pour copier le numéro) :</p>
+                        <div class="mt-4 space-y-3">
+                            <div onclick="copyNumber('+243 810 000 111')" class="flex justify-between items-center p-3.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer hover:border-bethel-gold">
+                                <div>
+                                    <span class="block text-xs font-bold text-slate-500">M-Pesa / Orange Money / Airtel Money</span>
+                                    <span class="font-mono font-bold text-bethel-navy">+243 810 000 111</span>
+                                </div>
+                                <span class="text-xs font-semibold text-bethel-gold flex items-center gap-1"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Copier</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 space-y-3 text-sm text-slate-600">
+                        <h3 class="text-lg font-bold text-bethel-navy">Accès à l'Enclos Cité Bethel</h3>
+                        <p class="flex items-center gap-2.5"><i data-lucide="map-pin" class="w-4 h-4 text-bethel-gold"></i> Enclos Cité Bethel (Temple & Complexe Scolaire)</p>
+                        <p class="flex items-center gap-2.5"><i data-lucide="clock" class="w-4 h-4 text-bethel-gold"></i> Secrétariat ouvert du Lundi au Samedi : 08h00 – 16h30</p>
+                        <p class="flex items-center gap-2.5"><i data-lucide="mail" class="w-4 h-4 text-bethel-gold"></i> contact@citebethel.org</p>
+                    </div>
+                </div>
+
+                <!-- Formulaire de Contact Général -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+                    <h3 class="text-xl font-bold text-bethel-navy">Nous écrire un message</h3>
+                    <form onsubmit="handleSimpleSubmit(event, 'Merci ! Votre message a bien été envoyé au secrétariat de Cité Bethel.')" class="mt-5 space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Nom complet</label>
+                            <input type="text" required class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Destinataire</label>
+                            <select class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm">
+                                <option>Secrétariat de l'Église Cité Bethel</option>
+                                <option>Direction du Complexe Scolaire Sainte Marie Naz</option>
+                                <option>Rendez-vous Pastoral</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Votre message</label>
+                            <textarea rows="4" required class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-bethel-gold hover:bg-amber-600 text-white font-bold py-3 rounded-xl transition">
+                            Envoyer le message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-bethel-dark text-slate-400 border-t border-slate-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
+            <div>
+                <span class="text-lg font-extrabold text-white tracking-tight">CITÉ BETHEL</span>
+                <p class="mt-3 text-slate-400 leading-relaxed">
+                    Église évangélique et Complexe Scolaire réunis au sein d'un même enclos pour la gloire de Dieu et l'épanouissement de la jeunesse.
+                </p>
+            </div>
+            <div>
+                <h4 class="text-white font-bold uppercase text-xs tracking-wider mb-3">Navigation Rapide</h4>
+                <ul class="space-y-2">
+                    <li><button onclick="navigateTo('accueil')" class="hover:text-bethel-amber transition">Accueil</button></li>
+                    <li><button onclick="navigateTo('eglise')" class="hover:text-bethel-amber transition">L'Église & Horaires</button></li>
+                    <li><button onclick="navigateTo('ecole')" class="hover:text-bethel-amber transition">Complexe Scolaire (Enclos)</button></li>
+                    <li><button onclick="navigateTo('medias')" class="hover:text-bethel-amber transition">Prédications & Médias</button></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold uppercase text-xs tracking-wider mb-3">Contact Direct</h4>
+                <p>Enclos Cité Bethel</p>
+                <p class="mt-1">Tél : +243 990 000 000</p>
+                <p class="mt-1">Email : contact@citebethel.org</p>
+            </div>
+        </div>
+        <div class="border-t border-slate-800 py-4 text-center text-xs text-slate-500">
+            © 2026 Cité Bethel — Église & Complexe Scolaire. Tous droits réservés.
+        </div>
+    </footer>
+
+    <!-- LOGIQUE JAVASCRIPT (NAVIGATION MULTI-PAGES & INTERACTIONS) -->
+    <script>
+        lucide.createIcons();
+
+        const pageTitles = {
+            'accueil': 'Accueil',
+            'eglise': "L'Église Cité Bethel",
+            'ecole': 'Complexe Scolaire Cité Bethel (Enclos)',
+            'medias': 'Prédications & Médiathèque',
+            'evenements': 'Actualités & Événements',
+            'contact': 'Dons & Contact'
+        };
+
+        function navigateTo(pageId, targetAnchor = null) {
+            // Masquer toutes les pages
+            document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+
+            // Afficher la page demandée
+            const activeSection = document.getElementById('page-' + pageId);
+            if (activeSection) activeSection.classList.add('active');
+
+            // Mettre à jour les liens actifs dans la barre de navigation
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.dataset.nav === pageId) link.classList.add('active');
+            });
+
+            // Gestion du Fil d'Ariane
+            const breadcrumbBar = document.getElementById('breadcrumb-bar');
+            const breadcrumbCurrent = document.getElementById('breadcrumb-current');
+            if (pageId === 'accueil') {
+                breadcrumbBar.classList.add('hidden');
+            } else {
+                breadcrumbBar.classList.remove('hidden');
+                breadcrumbCurrent.textContent = pageTitles[pageId] || pageId;
+            }
+
+            // Défilement vers le haut ou vers une ancre spécifique
+            if (targetAnchor) {
+                setTimeout(() => {
+                    const el = document.getElementById(targetAnchor);
+                    if (el) el.scrollIntoView({ behavior: 'smooth' });
+                }, 100);
+            } else {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // Menu mobile
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        function toggleMobileMenu() {
+            mobileMenu.classList.toggle('hidden');
+        }
+        mobileBtn.addEventListener('click', toggleMobileMenu);
+
+        // Pré-inscription scolaire
+        function handleInscriptionSubmit(e) {
+            e.preventDefault();
+            const nom = document.getElementById('eleve-nom').value;
+            const prenom = document.getElementById('eleve-prenom').value;
+            const section = document.getElementById('eleve-section').value;
+            const classe = document.getElementById('eleve-classe').value;
+
+            const feedback = document.getElementById('inscription-feedback');
+            feedback.innerHTML = `<strong>Demande enregistrée !</strong> La pré-inscription de <strong>${prenom} ${nom}</strong> en <strong>${classe} (${section})</strong> est confirmée. Veuillez vous présenter au secrétariat de l'école (dans l'enclos) avec le bulletin précédent.`;
+            feedback.classList.remove('hidden');
+            e.target.reset();
+        }
+
+        // Formulaires simples
+        function handleSimpleSubmit(e, message) {
+            e.preventDefault();
+            alert(message);
+            e.target.reset();
+        }
+
+        // Lecteur audio simulé
+        let isPlaying = false;
+        function selectAudio(title, meta) {
+            document.getElementById('player-title').textContent = title;
+            document.getElementById('player-meta').textContent = meta;
+            isPlaying = true;
+            document.getElementById('play-btn-text').textContent = 'En lecture...';
+        }
+        function togglePlayState() {
+            isPlaying = !isPlaying;
+            document.getElementById('play-btn-text').textContent = isPlaying ? 'En lecture...' : "Lire l'audio";
+        }
+
+        // Copie numéro Mobile Money
+        function copyNumber(num) {
+            navigator.clipboard.writeText(num);
+            alert('Numéro copié : ' + num);
+        }
+    </script>
+</body>
+</html>

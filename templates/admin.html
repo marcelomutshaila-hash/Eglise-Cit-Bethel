@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secrétariat — Pré-inscriptions Cité Bethel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 text-slate-800 p-6">
+    <div class="max-w-6xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+        <div class="flex flex-wrap justify-between items-center gap-4 mb-6">
+            <div>
+                <h1 class="text-2xl font-extrabold text-slate-900">Pré-inscriptions — Complexe Scolaire Cité Bethel</h1>
+                <p class="text-sm text-slate-500">Données récupérées depuis la base SQLite locale (<code>cite_bethel.db</code>)</p>
+            </div>
+            <div class="flex items-center gap-3">
+                <select id="filtre-section" onchange="chargerInscriptions()" class="px-3 py-2 rounded-lg border border-slate-300 text-sm">
+                    <option value="">Toutes les sections</option>
+                    <option value="Maternelle">Maternelle</option>
+                    <option value="Primaire">Primaire</option>
+                    <option value="Secondaire / Humanités">Secondaire / Humanités</option>
+                </select>
+                <a href="/" class="px-4 py-2 rounded-lg bg-slate-900 text-white text-sm font-semibold">Voir le site</a>
+            </div>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+                <thead>
+                    <tr class="border-b bg-slate-50 text-slate-600 uppercase text-xs">
+                        <th class="p-3">#</th>
+                        <th class="p-3">Élève</th>
+                        <th class="p-3">Section / Classe</th>
+                        <th class="p-3">Parent / Tuteur</th>
+                        <th class="p-3">Téléphone</th>
+                        <th class="p-3">Statut</th>
+                        <th class="p-3">Action</th>
+                    </tr>
+                </thead>
+                <tbody id="liste-inscriptions"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        async function chargerInscriptions() {
+            const section = document.getElementById('filtre-section').value;
+            const url = section
+                ? `/api/preinscriptions?section=${encodeURIComponent(section)}`
+                : '/api/preinscriptions';
+
+            const res = await fetch(url);
+            const data = await res.json();
+            const tbody = document.getElementById('liste-inscriptions');
+
+            if (!data.length) {
+                tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-slate-400">Aucune pré-inscription trouvée.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = data.map(item => `
+                <tr class="border-b hover:bg-slate-50">
+                    <td class="p-3 font-mono">${item.id}</td>
+                    <td class="p-3 font-semibold">${item.prenom} ${item.nom}<div class="text-xs text-slate-400">Né(e) le ${item.date_naissance}</div></td>
+                    <td class="p-3">${item.section} — <strong>${item.classe}</strong></td>
+                    <td class="p-3">${item.parent_nom}</td>
+                    <td class="p-3 font-mono">${item.telephone}</td>
+                    <td class="p-3"><span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">${item.statut}</span></td>
+                    <td class="p-3">
+                        <select onchange="changerStatut(${item.id}, this.value)" class="px-2 py-1 rounded border border-slate-300 text-xs">
+                            <option value="En attente" ${item.statut === 'En attente' ? 'selected' : ''}>En attente</option>
+                            <option value="Validée" ${item.statut === 'Validée' ? 'selected' : ''}>Validée</option>
+                            <option value="Rejetée" ${item.statut === 'Rejetée' ? 'selected' : ''}>Rejetée</option>
+                        </select>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        async function changerStatut(id, statut) {
+            await fetch(`/api/preinscriptions/${id}/statut`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ statut })
+            });
+            chargerInscriptions();
+        }
+
+        chargerInscriptions();
+    </script>
+</body>
+</html>
